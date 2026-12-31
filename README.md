@@ -1,5 +1,9 @@
 # THING • Material Studio
 
+(im still craking and unpacking)
+
+i have made a import from the first generation, now it actually responds to sound
+
 ## Run from the desktop
 
 Extract the entire archive into a permanent writable folder. Use Python 3.12 or 3.13 with pip and venv. First run installs PyQt5, Pillow, NumPy, SoundFile, pygame-ce, pyserial and esptool in the local .venv. Internet is required for dependency installation.

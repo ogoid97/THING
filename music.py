@@ -30,10 +30,10 @@ class Spectrum:
         peaks = np.maximum.reduceat(amplitudes, np.minimum(indices, 1024))[:-1]
         self.bars = np.maximum(self.bars*.72, np.log1p(40*peaks)/np.log(41))
         self.wave = block[::16]
-        values = [np.sqrt(np.mean(block**2))*1.6]
-        for lo, hi in [(20, 220), (220, 2400), (2400, 20000)]:
-            band = amplitudes[(hz >= lo) & (hz < hi)]
-            values.append(np.linalg.norm(band))
+        values = [np.sqrt(np.mean(block**2))*2.5]
+        for lo,hi in [(20,220),(220,2400),(2400,20000)]:
+            band=amplitudes[(hz>=lo)&(hz<hi)]
+            values.append(float(np.sqrt(np.mean(band**2))*12) if band.size else 0)
         for band, level in zip(BANDS, values):
             self.levels[band] = max(self.levels[band]*.72, min(1., float(level)))
 

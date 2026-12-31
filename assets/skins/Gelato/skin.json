@@ -1,0 +1,127 @@
+{
+  "accent": "#ff9ebc",
+  "mode": "pcb",
+  "scale": 1,
+  "rows": 3,
+  "parts": [
+    {
+      "id": "Cone",
+      "kind": "body",
+      "box": [
+        92,
+        235,
+        216,
+        252
+      ],
+      "depth": 2,
+      "radius": 0,
+      "images": {
+        "idle": "library/body/Cone.gif"
+      },
+      "action": "skin",
+      "rounding": 15,
+      "thickness": 7
+    },
+    {
+      "id": "Mint",
+      "kind": "body",
+      "box": [
+        39,
+        51,
+        320,
+        267
+      ],
+      "depth": 5,
+      "radius": 0,
+      "images": {
+        "idle": "library/body/Pistachio.gif"
+      },
+      "action": "none",
+      "react": true,
+      "pulse": 6,
+      "rounding": 24,
+      "thickness": 12,
+      "key": "#000000",
+      "threshold": 94
+    },
+    {
+      "id": "Berry",
+      "kind": "body",
+      "box": [
+        48,
+        12,
+        298,
+        248
+      ],
+      "depth": 8,
+      "radius": 0,
+      "images": {
+        "idle": "library/body/Strawberry.gif"
+      },
+      "action": "none",
+      "rounding": 8,
+      "thickness": 17,
+      "pulse": 0,
+      "dz": -9,
+      "react": true,
+      "gate": 0,
+      "band": "mid",
+      "shake": 47,
+      "dx": -7
+    },
+    {
+      "id": "Cherry",
+      "kind": "decoration",
+      "box": [
+        145,
+        -26,
+        92,
+        102
+      ],
+      "depth": 11,
+      "radius": 0,
+      "images": {
+        "idle": "library/decoration/Cherry.gif"
+      },
+      "action": "splash",
+      "orbit_y": 5,
+      "rounding": 9,
+      "thickness": 4,
+      "react": true,
+      "shake": 2
+    },
+    {
+      "id": "LCD",
+      "kind": "display",
+      "box": [
+        115,
+        238,
+        167,
+        92
+      ],
+      "depth": 15,
+      "radius": 15,
+      "images": {},
+      "action": "menu"
+    }
+  ],
+  "effects": {
+    "impact": "library/effects/Gelato.gif"
+  },
+  "freeform": true,
+  "blend_splash": true,
+  "lcd_hidden": true,
+  "volume": 55,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": false
+}

@@ -6,6 +6,7 @@ from studio import Studio
 from hardware import Hardware
 import firmware
 from music import Player
+from audio_motion import SystemAudio
 class Surface(QLabel):
     def __init__(self,host,fx=False):
         flags=Qt.FramelessWindowHint|Qt.Tool|Qt.WindowDoesNotAcceptFocus
@@ -61,6 +62,8 @@ class Desktop:
         self.m=Master(next((p for p in self.skins if p.name==saved.get('skin')),next((p for p in self.skins if p.name=='Impasto'),self.skins[0])))
         self.port=saved.get('port','')
         self.player=Player()
+        self.system_audio=SystemAudio()
+        self.system_audio.start()
         self.studio=Studio(self)
         self.hw=Hardware()
         self.job=firmware.Job()
@@ -172,7 +175,13 @@ class Desktop:
         except (RuntimeError, ValueError, OSError) as exc:
             self.player.stop()
             QMessageBox.warning(self.body, 'Playback stopped', str(exc))
-        m.parts.spectrum=self.player.spectrum
+        m.parts.spectrum=self.system_audio.spectrum if self.system_audio.available else self.player.spectrum
+        m.parts.spectrum.system_level=self.system_audio.level
+        if not hasattr(self,'audio_debug_time'):self.audio_debug_time=0
+        if t-self.audio_debug_time>=1:
+            self.audio_debug_time=t
+            print(f'AUDIO={self.system_audio.level:.3f} AVAILABLE={self.system_audio.available} ERROR={self.system_audio.error}')
+            print(f'COMPONENTS={[(p["id"],p.get("react"),p.get("gate"),p.get("pulse")) for p in m.parts.items]}')
         _,_,W,H=m.parts.bounds()
         screen=QApplication.screenAt(QPoint(round(self.cx),round(self.cy))) or QApplication.primaryScreen()
         if self.drag:screen=QApplication.screenAt(pt) or screen

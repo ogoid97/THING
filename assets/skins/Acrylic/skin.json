@@ -1,0 +1,115 @@
+{
+  "standard": 3,
+  "scale": 1.15,
+  "freeform": true,
+  "accent": "#ffb4e8",
+  "mode": "crack",
+  "effects": {
+    "impact": "splash.gif"
+  },
+  "parts": [
+    {
+      "id": "Acrylic",
+      "box": [
+        0,
+        0,
+        340,
+        310
+      ],
+      "action": "skin",
+      "images": {
+        "idle": "body.gif"
+      },
+      "depth": 0,
+      "radius": 0,
+      "key": "#00ff00",
+      "threshold": 46,
+      "rounding": 5,
+      "thickness": 7
+    },
+    {
+      "id": "Splash",
+      "box": [
+        373,
+        30,
+        54,
+        54
+      ],
+      "depth": 9,
+      "radius": 0,
+      "key": "#00ff00",
+      "threshold": 50,
+      "images": {
+        "idle": "splash.png"
+      },
+      "action": "splash",
+      "rounding": 2,
+      "thickness": 4
+    },
+    {
+      "id": "Settings",
+      "box": [
+        404,
+        126,
+        54,
+        54
+      ],
+      "depth": 13,
+      "radius": 0,
+      "key": "#00ff00",
+      "threshold": 50,
+      "images": {
+        "idle": "settings.png"
+      },
+      "action": "settings",
+      "rounding": 2,
+      "thickness": 4
+    },
+    {
+      "id": "Apps",
+      "box": [
+        381,
+        226,
+        54,
+        54
+      ],
+      "depth": 17,
+      "radius": 0,
+      "key": "#00ff00",
+      "threshold": 50,
+      "images": {
+        "idle": "apps.png"
+      },
+      "action": "apps",
+      "rounding": 2,
+      "thickness": 4
+    },
+    {
+      "id": "Display",
+      "action": "display",
+      "box": [
+        335,
+        178,
+        46,
+        46
+      ],
+      "depth": 16,
+      "radius": 0,
+      "images": {}
+    }
+  ],
+  "blend_splash": true,
+  "volume": 55,
+  "rows": 5,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {}
+}

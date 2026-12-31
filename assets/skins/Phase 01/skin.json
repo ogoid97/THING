@@ -1,0 +1,228 @@
+{
+  "accent": "#74efff",
+  "mode": "pcb",
+  "scale": 1,
+  "rows": 4,
+  "parts": [
+    {
+      "id": "Cabinet",
+      "kind": "body",
+      "box": [
+        0,
+        0,
+        700,
+        364
+      ],
+      "depth": 0,
+      "radius": 0,
+      "images": {
+        "idle": "library/body/LiquidSilver.gif"
+      },
+      "action": "none",
+      "react": false
+    },
+    {
+      "id": "Left woofer",
+      "kind": "speaker",
+      "box": [
+        25,
+        96,
+        184,
+        184
+      ],
+      "depth": 8,
+      "radius": 0,
+      "images": {
+        "idle": "library/speaker/Bass.gif"
+      },
+      "action": "playmusic",
+      "react": true,
+      "band": "bass",
+      "gate": 6,
+      "pulse": 19,
+      "dz": 21
+    },
+    {
+      "id": "Right woofer",
+      "kind": "speaker",
+      "box": [
+        491,
+        96,
+        184,
+        184
+      ],
+      "depth": 8,
+      "radius": 0,
+      "images": {
+        "idle": "library/speaker/Bass.gif"
+      },
+      "action": "playmusic",
+      "react": true,
+      "band": "bass",
+      "gate": 6,
+      "pulse": 19,
+      "dz": 21
+    },
+    {
+      "id": "Scope",
+      "kind": "visualizer",
+      "box": [
+        220,
+        120,
+        260,
+        39
+      ],
+      "depth": 6,
+      "radius": 0,
+      "images": {},
+      "action": "display",
+      "style": "scope",
+      "ink": "#42dfed"
+    },
+    {
+      "id": "Spectrum",
+      "kind": "visualizer",
+      "box": [
+        220,
+        165,
+        260,
+        51
+      ],
+      "depth": 6,
+      "radius": 0,
+      "images": {},
+      "action": "display",
+      "style": "bars",
+      "ink": "#bbfc62"
+    },
+    {
+      "id": "Meters",
+      "kind": "visualizer",
+      "box": [
+        220,
+        225,
+        260,
+        21
+      ],
+      "depth": 6,
+      "radius": 0,
+      "images": {},
+      "action": "display",
+      "style": "meters",
+      "ink": "#ff8b57"
+    },
+    {
+      "id": "Play",
+      "kind": "button",
+      "box": [
+        216,
+        272,
+        46,
+        46
+      ],
+      "depth": 10,
+      "radius": 0,
+      "images": {
+        "idle": "library/button/playmusic.gif"
+      },
+      "action": "playmusic"
+    },
+    {
+      "id": "Stop",
+      "kind": "button",
+      "box": [
+        272,
+        272,
+        46,
+        46
+      ],
+      "depth": 10,
+      "radius": 0,
+      "images": {
+        "idle": "library/button/stopmusic.gif"
+      },
+      "action": "stopmusic"
+    },
+    {
+      "id": "LCD toggle",
+      "kind": "button",
+      "box": [
+        328,
+        272,
+        46,
+        46
+      ],
+      "depth": 10,
+      "radius": 0,
+      "images": {
+        "idle": "library/button/display.gif"
+      },
+      "action": "display"
+    },
+    {
+      "id": "Settings",
+      "kind": "button",
+      "box": [
+        384,
+        272,
+        46,
+        46
+      ],
+      "depth": 10,
+      "radius": 0,
+      "images": {
+        "idle": "library/button/settings.gif"
+      },
+      "action": "settings"
+    },
+    {
+      "id": "Dock",
+      "kind": "button",
+      "box": [
+        440,
+        272,
+        46,
+        46
+      ],
+      "depth": 10,
+      "radius": 0,
+      "images": {
+        "idle": "library/button/splash.gif"
+      },
+      "action": "splash"
+    },
+    {
+      "id": "LCD",
+      "kind": "display",
+      "box": [
+        217,
+        112,
+        266,
+        141
+      ],
+      "depth": 16,
+      "radius": 15,
+      "images": {},
+      "action": "menu"
+    }
+  ],
+  "effects": {
+    "impact": "library/effects/Phase 01.gif"
+  },
+  "freeform": true,
+  "lcd_hidden": true,
+  "blend_splash": true,
+  "volume": 55,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": false
+}

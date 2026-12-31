@@ -1,0 +1,163 @@
+{
+  "accent": "#44ffeb",
+  "mode": "pcb",
+  "scale": 1.08,
+  "freeform": true,
+  "rows": 5,
+  "lcd_hidden": true,
+  "parts": [
+    {
+      "id": "Chassis",
+      "box": [
+        28,
+        0,
+        408,
+        315
+      ],
+      "depth": 3,
+      "radius": 0,
+      "action": "skin",
+      "images": {
+        "idle": "idle.gif",
+        "locked": "locked.gif",
+        "impact": "impact.gif",
+        "lift": "lift.gif"
+      }
+    },
+    {
+      "id": "LCD",
+      "box": [
+        94,
+        133,
+        240,
+        150
+      ],
+      "depth": 10,
+      "radius": 15,
+      "action": "menu",
+      "images": {}
+    },
+    {
+      "id": "Splash",
+      "box": [
+        40,
+        337,
+        57,
+        57
+      ],
+      "depth": 13,
+      "radius": 0,
+      "action": "splash",
+      "images": {
+        "idle": "splash.gif"
+      }
+    },
+    {
+      "id": "Settings",
+      "box": [
+        120,
+        337,
+        57,
+        57
+      ],
+      "depth": 13,
+      "radius": 0,
+      "action": "settings",
+      "images": {
+        "idle": "settings.gif"
+      }
+    },
+    {
+      "id": "Display",
+      "box": [
+        200,
+        337,
+        57,
+        57
+      ],
+      "depth": 13,
+      "radius": 0,
+      "action": "display",
+      "images": {
+        "idle": "display.gif",
+        "hidden": "hidden.gif"
+      }
+    },
+    {
+      "id": "Apps",
+      "box": [
+        280,
+        337,
+        57,
+        57
+      ],
+      "depth": 13,
+      "radius": 0,
+      "action": "apps",
+      "images": {
+        "idle": "apps.gif"
+      }
+    },
+    {
+      "id": "Follow",
+      "box": [
+        360,
+        337,
+        57,
+        57
+      ],
+      "depth": 13,
+      "radius": 0,
+      "action": "follow",
+      "images": {
+        "idle": "follow.gif",
+        "paused": "paused.gif"
+      }
+    },
+    {
+      "id": "Link",
+      "box": [
+        334,
+        279,
+        104,
+        34
+      ],
+      "depth": 8,
+      "radius": 0,
+      "action": "usb",
+      "images": {
+        "offline": "offline.gif",
+        "online": "online.gif",
+        "busy": "busy.gif",
+        "ok": "ok.gif",
+        "error": "error.gif",
+        "idle": "offline.gif"
+      }
+    }
+  ],
+  "effects": {
+    "impact": "wave.gif",
+    "locked": "pond.gif",
+    "lift": "reboot.gif"
+  },
+  "sounds": {
+    "select": "select.wav",
+    "impact": "impact.wav",
+    "lift": "lift.wav",
+    "online": "online.wav",
+    "busy": "busy.wav",
+    "ok": "ok.wav",
+    "error": "error.wav"
+  },
+  "volume": 55,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ]
+}

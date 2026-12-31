@@ -1,0 +1,190 @@
+{
+  "accent": "#46ddff",
+  "mode": "pcb",
+  "scale": 1.0,
+  "parts": [
+    {
+      "id": "Aerial",
+      "box": [
+        345,
+        0,
+        32,
+        89
+      ],
+      "action": "none",
+      "depth": -7,
+      "radius": 0,
+      "images": {}
+    },
+    {
+      "id": "Shell",
+      "box": [
+        10,
+        60,
+        400,
+        240
+      ],
+      "action": "none",
+      "depth": 5,
+      "radius": 30,
+      "images": {
+        "idle": "case.gif"
+      },
+      "key": "#050a11",
+      "threshold": 111,
+      "rounding": 24,
+      "thickness": 15,
+      "band": "level",
+      "react": true,
+      "dx": -4,
+      "pulse": 0,
+      "gate": 42,
+      "dz": 0
+    },
+    {
+      "id": "LCD",
+      "box": [
+        42,
+        114,
+        240,
+        150
+      ],
+      "action": "menu",
+      "depth": 7,
+      "radius": 10,
+      "images": {}
+    },
+    {
+      "id": "Dock",
+      "box": [
+        310,
+        121,
+        72,
+        72
+      ],
+      "action": "splash",
+      "depth": 13,
+      "radius": 36,
+      "images": {
+        "idle": "core.gif"
+      }
+    },
+    {
+      "id": "Mode",
+      "box": [
+        310,
+        196,
+        72,
+        42
+      ],
+      "action": "skin",
+      "depth": 11,
+      "radius": 0,
+      "images": {}
+    },
+    {
+      "id": "USB",
+      "box": [
+        150,
+        270,
+        82,
+        28
+      ],
+      "action": "usb",
+      "depth": 8,
+      "radius": 0,
+      "images": {
+        "busy": "transfer.gif"
+      }
+    },
+    {
+      "id": "Water",
+      "action": "none",
+      "box": [
+        69,
+        0,
+        151,
+        69
+      ],
+      "depth": 6,
+      "radius": 150,
+      "key": "#00e500",
+      "threshold": 201,
+      "images": {
+        "idle": "crest.gif"
+      },
+      "react": true,
+      "thickness": 7,
+      "rounding": 14,
+      "gate": 89,
+      "shake": 20,
+      "dx": 14,
+      "dy": 30,
+      "scale": 180,
+      "band": "treble",
+      "dz": -2,
+      "pulse": 1
+    },
+    {
+      "id": "Display",
+      "action": "display",
+      "box": [
+        262,
+        250,
+        33,
+        33
+      ],
+      "depth": 16,
+      "radius": 0,
+      "images": {}
+    },
+    {
+      "id": "Water",
+      "action": "none",
+      "box": [
+        108,
+        267,
+        151,
+        69
+      ],
+      "depth": -17,
+      "radius": 150,
+      "key": "#00ee00",
+      "threshold": 194,
+      "images": {
+        "idle": "crest.gif"
+      },
+      "react": true,
+      "thickness": 7,
+      "rounding": 22,
+      "gate": 41,
+      "shake": 0,
+      "dx": 85,
+      "dy": 9,
+      "scale": 180,
+      "band": "level",
+      "dz": -2,
+      "pulse": 22
+    }
+  ],
+  "effects": {
+    "impact": "splash.gif"
+  },
+  "rows": 4,
+  "volume": 55,
+  "blend_splash": true,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "freeform": true,
+  "follow": false,
+  "lcd_hidden": true
+}

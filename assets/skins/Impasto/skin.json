@@ -1,0 +1,147 @@
+{
+  "accent": "#2ff000",
+  "mode": "pcb",
+  "scale": 1,
+  "rows": 3,
+  "parts": [
+    {
+      "id": "Paint",
+      "kind": "body",
+      "box": [
+        174,
+        138,
+        306,
+        269
+      ],
+      "depth": 12,
+      "radius": 3,
+      "images": {
+        "idle": "imports/f76a5e326000.gif"
+      },
+      "action": "none",
+      "react": true,
+      "pulse": 67,
+      "band": "treble",
+      "key": "#000b1b",
+      "threshold": 30,
+      "thickness": 26,
+      "rounding": 3,
+      "gate": 68,
+      "texture": "textures/2166e94c9f494cc38ae28e09733dd1fb.gif",
+      "mix": 100,
+      "scale": 66,
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "dx": -85,
+      "dy": 20,
+      "dz": -85,
+      "shake": 28
+    },
+    {
+      "id": "LCD",
+      "kind": "display",
+      "box": [
+        338,
+        246,
+        200,
+        101
+      ],
+      "depth": 12,
+      "radius": 15,
+      "images": {},
+      "action": "menu",
+      "thickness": 1,
+      "rounding": 7
+    },
+    {
+      "id": "Halo",
+      "kind": "visualizer",
+      "box": [
+        55,
+        26,
+        580,
+        495
+      ],
+      "depth": 7,
+      "radius": 0,
+      "images": {},
+      "action": "splash",
+      "style": "radial",
+      "ink": "#fff6bc",
+      "band": "level",
+      "mix": 100,
+      "texture": "library/display/Lagoon.gif",
+      "gate": 7,
+      "pulse": 0,
+      "react": false,
+      "dy": -85,
+      "dx": -84,
+      "dz": -85,
+      "points": [
+        [
+          0,
+          0,
+          -76
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "key": "#2ff000",
+      "threshold": 67,
+      "shake": 0,
+      "rounding": 8,
+      "thickness": 22
+    }
+  ],
+  "effects": {
+    "impact": "library/effects/Impasto.gif"
+  },
+  "freeform": true,
+  "blend_splash": true,
+  "volume": 0,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": false
+}

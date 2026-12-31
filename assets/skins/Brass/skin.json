@@ -1,0 +1,139 @@
+{
+  "accent": "#ffcb72",
+  "mode": "crack",
+  "scale": 1.0,
+  "parts": [
+    {
+      "id": "Aerial",
+      "box": [
+        345,
+        0,
+        32,
+        89
+      ],
+      "action": "skin",
+      "depth": 3,
+      "radius": 0,
+      "images": {}
+    },
+    {
+      "id": "Shell",
+      "box": [
+        10,
+        44,
+        400,
+        240
+      ],
+      "action": "none",
+      "depth": 5,
+      "radius": 30,
+      "images": {
+        "idle": "case.gif"
+      }
+    },
+    {
+      "id": "LCD",
+      "box": [
+        42,
+        89,
+        240,
+        150
+      ],
+      "action": "menu",
+      "depth": 7,
+      "radius": 10,
+      "images": {}
+    },
+    {
+      "id": "Dock",
+      "box": [
+        310,
+        96,
+        72,
+        72
+      ],
+      "action": "splash",
+      "depth": 13,
+      "radius": 36,
+      "images": {
+        "idle": "core.gif"
+      }
+    },
+    {
+      "id": "Mode",
+      "box": [
+        310,
+        184,
+        72,
+        42
+      ],
+      "action": "settings",
+      "depth": 11,
+      "radius": 0,
+      "images": {}
+    },
+    {
+      "id": "USB",
+      "box": [
+        150,
+        270,
+        82,
+        28
+      ],
+      "action": "usb",
+      "depth": 8,
+      "radius": 0,
+      "images": {
+        "busy": "transfer.gif"
+      }
+    },
+    {
+      "id": "Spark",
+      "action": "none",
+      "box": [
+        40,
+        0,
+        296,
+        73
+      ],
+      "depth": 2,
+      "radius": 0,
+      "key": "#00ff00",
+      "threshold": 42,
+      "images": {
+        "idle": "crest.gif"
+      }
+    },
+    {
+      "id": "Display",
+      "action": "display",
+      "box": [
+        262,
+        250,
+        33,
+        33
+      ],
+      "depth": 16,
+      "radius": 0,
+      "images": {}
+    }
+  ],
+  "effects": {
+    "impact": "splash.gif"
+  },
+  "rows": 3,
+  "volume": 55,
+  "blend_splash": true,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": true
+}

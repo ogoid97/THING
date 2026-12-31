@@ -415,6 +415,7 @@ class StudioWindow(QWidget):
         self.slider('Threshold %','gate',0,99,12)
         self.slider('Scale gain %','pulse',0,80,15)
         for k,title in [('dx','X travel'),('dy','Y travel'),('dz','Z travel')]:
+            self.slider('Shake','shake',0,50,12)
             self.slider(title,k,-85,85)
         self.heading('Outline points')
         self.note('Drag a handle in the preview. A positive point gain expands that vertex from the centre on a beat.')

@@ -1,0 +1,92 @@
+{
+  "accent": "#ffce46",
+  "mode": "pcb",
+  "scale": 1,
+  "rows": 3,
+  "parts": [
+    {
+      "id": "Waffle",
+      "kind": "body",
+      "box": [
+        0,
+        82,
+        365,
+        365
+      ],
+      "depth": 0,
+      "radius": 0,
+      "images": {
+        "idle": "library/body/Belgian.gif"
+      },
+      "action": "skin"
+    },
+    {
+      "id": "Pour",
+      "kind": "decoration",
+      "box": [
+        0,
+        78,
+        365,
+        365
+      ],
+      "depth": 4,
+      "radius": 0,
+      "images": {
+        "idle": "library/decoration/Honey.gif"
+      },
+      "action": "splash"
+    },
+    {
+      "id": "Bee",
+      "kind": "decoration",
+      "box": [
+        145,
+        -6,
+        121,
+        100
+      ],
+      "depth": 11,
+      "radius": 0,
+      "images": {
+        "idle": "library/decoration/Bee.gif"
+      },
+      "action": "settings",
+      "orbit_x": 140,
+      "orbit_y": 26,
+      "period": 3
+    },
+    {
+      "id": "LCD",
+      "kind": "display",
+      "box": [
+        83,
+        242,
+        196,
+        105
+      ],
+      "depth": 13,
+      "radius": 15,
+      "images": {},
+      "action": "menu"
+    }
+  ],
+  "effects": {
+    "impact": "library/effects/Honeycomb.gif"
+  },
+  "freeform": true,
+  "blend_splash": true,
+  "lcd_hidden": true,
+  "volume": 55,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": true
+}

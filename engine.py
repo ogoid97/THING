@@ -180,6 +180,7 @@ class Parts:
         self.cfg=cfg or json.loads((path/'skin.json').read_text())
         self.items=self.cfg['parts']
         self.spectrum=Spectrum()
+        self.system_level=0.0
         self.placements={}
         self.hits=[]
         self.matrix=(1,0,0,0,1,0,0,0)
@@ -285,7 +286,7 @@ class Parts:
                 img=lcd
             if img is None and kind(p)=='visualizer':img=blank((w,h))
             if img is None: continue
-            if img.size!=(w,h): img=img.resize((w,h),Image.Resampling.BILINEAR)
+            if img.size!=(w,h):img=img.resize((w,h),Image.Resampling.BILINEAR)
             tex=self.clips.get((id,'texture'))
             img=obj.surface(img,tex.frame(t) if tex else None)
             self.placements[id]=(x,y,w,h)

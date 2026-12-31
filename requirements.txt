@@ -1,0 +1,7 @@
+Pillow>=11,<14
+PyQt5>=5.15.10,<5.16
+pyserial==3.5
+pygame-ce>=2.5.3,<3
+esptool>=5.1,<6
+numpy>=1.26,<3
+soundfile>=0.13,<1

@@ -3,6 +3,7 @@
 (im still craking and unpacking)
 
 i have made a import from the first generation, now it actually responds to sound
+some textures are online google search models...
 
 ## Run from the desktop
 

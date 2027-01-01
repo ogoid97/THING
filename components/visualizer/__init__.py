@@ -1,9 +1,10 @@
-from ..base import Component
+from ..base import Component, tint, keyed
 from .screen import VisualizerScreen
 
 
 class Visualizer(Component):
     screen = VisualizerScreen()
+    tints_itself = True
 
     def surface(self, image, texture):
         from PIL import ImageDraw
@@ -32,4 +33,7 @@ class Visualizer(Component):
             for i,v in enumerate(bars):
                 x = i*width/32
                 d.rectangle((x, max(0,height-2-height*v*.95), x+width/44,height), color)
-        return super().surface(image,texture)
+        if self.data.get('tint'):
+            image = tint(image, self.data['tint'])
+        # The colour key acts on the finished visualizer, texture included.
+        return keyed(super().surface(image,texture), self.data)

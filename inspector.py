@@ -112,17 +112,40 @@ class Source(QLabel):
         self.editor = editor
         s = editor.s
         key = s.part['id']
-        clip = s.parts.clips.get((key,s.state),s.parts.clips.get((key,'idle')))
-        im = clip.frame(time.monotonic()) if clip else s.parts.base.get(key)
-        if im is None:
-            im = s.parts.screen(s.m.rows(), s.m.usb, 0)
+        self.name = 'tkey' if s.key_target == 'texture' else 'key'
+        if self.name == 'tkey':
+            clip = s.parts.clips.get((key,'texture'))
+            im = clip.frame(time.monotonic()) if clip else Image.new('RGBA',(340,145),'#101a28')
+        else:
+            clip = s.parts.clips.get((key,s.state),s.parts.clips.get((key,'idle')))
+            im = clip.frame(time.monotonic()) if clip else s.parts.base.get(key)
+            if im is None and kind(s.part) == 'visualizer':
+                im = self.visualizer_preview(s)
+            if im is None:
+                im = s.parts.screen(s.m.rows(), s.m.usb, 0)
         self.image = ImageOps.contain(im,(340,145),Image.Resampling.NEAREST)
         self.setFixedSize(*self.image.size)
         self.setPixmap(pix(self.image))
         self.setCursor(Qt.CrossCursor)
 
+    @staticmethod
+    def visualizer_preview(s):
+        # Full bars so every colour of the visualizer can be sampled, even when no music plays.
+        import numpy as np
+        from music import Spectrum
+        from engine import keyed
+        spectrum = Spectrum()
+        spectrum.bars = np.full(32, .8)
+        spectrum.wave = np.sin(np.arange(128) / 5)
+        spectrum.levels.update(bass=.8, mid=.8, treble=.8, level=.8)
+        part = dict(s.part, key=None, react=False)
+        w, h = part['box'][2:]
+        texture = s.parts.clips.get((part['id'], 'texture'))
+        frame = keyed(texture.frame(time.monotonic()), part, 'tkey', 'tthreshold') if texture else None
+        return TYPES['visualizer'](part, spectrum, time.monotonic()).surface(Image.new('RGBA', (w, h)), frame)
+
     def mousePressEvent(self,e):
-        self.editor.s.part['key']='#%02x%02x%02x' % self.image.getpixel((e.x(),e.y()))[:3]
+        self.editor.s.part[self.name]='#%02x%02x%02x' % self.image.getpixel((e.x(),e.y()))[:3]
         self.editor.s.parts.save()
         self.editor.rebuild()
 
@@ -207,6 +230,7 @@ class StudioWindow(QWidget):
         self.flush()
         self.s.m.index = i
         self.s.state='idle'
+        self.s.key_target='art'
         self.vertex=0
         self.go('Parts')
 
@@ -443,14 +467,24 @@ class StudioWindow(QWidget):
         self.button('Edit selected part',lambda:self.go('Parts'))
 
     def build_key(self):
-        p=self.s.part
+        s=self.s
+        p=s.part
+        if s.key_target=='texture' and not s.parts.clips.get((p['id'],'texture')):s.key_target='art'
+        texture=s.key_target=='texture'
+        kk,limit=('tkey','tthreshold') if texture else ('key','threshold')
         self.heading('Colour key   /   '+p['id'])
-        self.note('Click a pixel here to remove its colour from every frame.')
+        if s.parts.clips.get((p['id'],'texture')):
+            self.buttons(('Keying / '+('texture' if texture else 'artwork'),'target'))
+        else:
+            self.note('Choose a material under Parts to key the texture separately.')
+        self.note(('Click a pixel of the visualizer. Its colour is removed from the finished result.' if kind(p)=='visualizer' else 'Click a pixel here to remove its colour from every frame.') if not texture else 'Click a pixel of the texture. Removed pixels show the part underneath instead.')
         self.layout_right.addWidget(Source(self))
-        self.buttons(('Frame / '+self.s.state,'state'),('Import','art'))
-        self.buttons(('Pick colour','colour'),('Disable' if p.get('key') else 'Enable','toggle'))
-        self.note(p.get('key') or 'Disabled')
-        self.slider('Threshold','threshold',0,255,26)
+        if texture:self.buttons(('Pick colour','colour'),('Disable' if p.get(kk) else 'Enable','toggle'))
+        else:
+            self.buttons(('Frame / '+s.state,'state'),('Import','art'))
+            self.buttons(('Pick colour','colour'),('Disable' if p.get(kk) else 'Enable','toggle'))
+        self.note(p.get(kk) or 'Disabled')
+        self.slider('Threshold',limit,0,255,26)
 
     def build_menu(self):
         self.heading('LCD layout')

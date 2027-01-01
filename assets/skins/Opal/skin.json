@@ -123,5 +123,17 @@
   },
   "rows": 6,
   "volume": 55,
-  "blend_splash": true
+  "blend_splash": true,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": false
 }

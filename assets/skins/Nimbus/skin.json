@@ -98,5 +98,19 @@
       "images": {}
     }
   ],
-  "blend_splash": true
+  "blend_splash": true,
+  "volume": 55,
+  "rows": 5,
+  "menu": [
+    "splash",
+    "settings",
+    "apps",
+    "follow",
+    "usb",
+    "skin",
+    "sound",
+    "volume"
+  ],
+  "sounds": {},
+  "follow": false
 }

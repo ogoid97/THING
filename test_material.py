@@ -139,3 +139,76 @@ class MaterialTests(TestCase):
             self.assertGreater(device.fx_image.getpixel((bx+solid[0],by+solid[1]))[3],0)
             device.body.hide()
             device.fx.hide()
+
+    def test_visualizer_texture_key(self):
+        import numpy as np
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'Impasto'
+            shutil.copytree(SKINS/'Impasto',root)
+            m=Master(root)
+            halo=next(p for p in m.parts.items if p['id']=='Halo')
+            halo.update(mix=100,key=None,tint=None)
+            m.parts.spectrum.bars=np.full(32,.6)
+            plain=m.render(.5)[0].tobytes()
+            halo.update(tkey='#001300',tthreshold=60)
+            keyed_out=m.render(.5)[0].tobytes()
+            self.assertNotEqual(plain,keyed_out)
+            halo['tkey']=None
+            self.assertEqual(plain,m.render(.5)[0].tobytes())
+
+    def test_key_tab_targets_texture(self):
+        from PyQt5.QtWidgets import QSlider
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'Impasto'
+            shutil.copytree(SKINS/'Impasto',root)
+            app=QApplication.instance() or QApplication([])
+            m=Master(root)
+            m.index=2
+            s=Studio(SimpleNamespace(m=m,job=firmware.Job(),skins=[root],player=Player(),port=''))
+            s.open('Parts')
+            self.assertEqual(s.part['id'],'Halo')
+            s.act('target')
+            s.win.go('Key')
+            from inspector import Source
+            QTest.mouseClick(s.win.findChild(Source),Qt.LeftButton)
+            self.assertTrue(s.part['tkey'].startswith('#'))
+            self.assertNotEqual(s.part.get('key'),s.part['tkey'])
+            s.win.scroll.widget().findChild(QSlider).setValue(99)
+            s.win.flush()
+            self.assertEqual(s.part['tthreshold'],99)
+            s.act('toggle')
+            self.assertIsNone(s.part['tkey'])
+            s.close()
+
+    def test_visualizer_output_key(self):
+        import numpy as np
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'Impasto'
+            shutil.copytree(SKINS/'Impasto',root)
+            m=Master(root)
+            halo=next(p for p in m.parts.items if p['id']=='Halo')
+            halo.update(mix=0,key=None,tint=None,thickness=0,rounding=0,ink='#fff6bc')
+            m.parts.spectrum.bars=np.full(32,.6)
+            def opaque():
+                m.render(.5)
+                image=next(im for p,_,im,_,_ in m.parts.hits if p is halo)
+                return np.count_nonzero(np.asarray(image.getchannel('A')))
+            shown=opaque()
+            self.assertGreater(shown,1000)
+            halo.update(key='#fff6bc',threshold=10)
+            self.assertLess(opaque(),shown//50)
+
+    def test_key_tab_samples_visualizer(self):
+        from inspector import Source
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)/'Impasto'
+            shutil.copytree(SKINS/'Impasto',root)
+            app=QApplication.instance() or QApplication([])
+            m=Master(root)
+            m.index=2
+            s=Studio(SimpleNamespace(m=m,job=firmware.Job(),skins=[root],player=Player(),port=''))
+            s.open('Key')
+            source=s.win.findChild(Source)
+            self.assertIsNotNone(source.image.getbbox())
+            self.assertIsNone(s.part.get('tkey'))
+            s.close()

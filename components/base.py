@@ -1,5 +1,5 @@
 """A component wraps one editable JSON record. Coordinates are design pixels."""
-from PIL import Image, ImageDraw, ImageChops
+from PIL import Image, ImageDraw, ImageChops, ImageOps
 from math import sin, cos, pi
 
 
@@ -13,7 +13,27 @@ def kind(record):
     return 'button' if record['action'] != 'none' else 'body'
 
 
+def keyed(img,p,key='key',limit='threshold'):
+    if not p.get(key): return img
+    ref=Image.new('RGB',img.size,p[key])
+    channels=ImageChops.difference(img.convert('RGB'),ref).split()
+    dist=ImageChops.lighter(ImageChops.lighter(*channels[:2]),channels[2])
+    keep=dist.point(lambda v: 255 if v>p.get(limit,26) else 0)
+    out=img.copy()
+    out.putalpha(ImageChops.multiply(img.getchannel('A'),keep))
+    return out
+
+
+def tint(image, colour):
+    shade = ImageOps.colorize(image.convert('L'), '#081024', colour).convert('RGBA')
+    shade.putalpha(image.getchannel('A'))
+    return Image.blend(image, shade, .78)
+
+
 class Component:
+    # True when surface() applies the part tint itself, after drawing its own content.
+    tints_itself = False
+
     def __init__(self, record, spectrum, time):
         self.data = record
         self.spectrum = spectrum
@@ -52,8 +72,14 @@ class Component:
         """Map the moving texture to the object's alpha and editable outline."""
         if texture:
             texture = texture.resize(image.size, Image.Resampling.BILINEAR)
-            texture.putalpha(ImageChops.multiply(texture.getchannel('A'), image.getchannel('A')))
-            image = Image.blend(image, texture, self.data.get('mix',75)/100)
+            if self.data.get('tkey'):
+                # Pixels removed by the texture key keep the original artwork instead of fading out.
+                weight = ImageChops.multiply(texture.getchannel('A'), image.getchannel('A')).point(lambda v: v*self.data.get('mix',75)//100)
+                texture.putalpha(image.getchannel('A'))
+                image = Image.composite(texture, image, weight)
+            else:
+                texture.putalpha(ImageChops.multiply(texture.getchannel('A'), image.getchannel('A')))
+                image = Image.blend(image, texture, self.data.get('mix',75)/100)
         points = self.points(*image.size)
         if len(points) >= 3:
             mask = Image.new('L', image.size)

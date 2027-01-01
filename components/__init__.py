@@ -1,4 +1,4 @@
-from .base import kind
+from .base import kind, tint, keyed
 from .body import Body
 from .button import Button
 from .decoration import Decoration

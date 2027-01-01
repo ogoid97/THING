@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageChops, ImageFilter
 from pathlib import Path
 from functools import lru_cache
-from components import TYPES, kind
+from components import TYPES, kind, tint, keyed
 from music import Spectrum
 import random, math, json, time, os
 from weakref import WeakValueDictionary
@@ -131,16 +131,6 @@ class Clip:
 @lru_cache(40)
 def shine(size):
     return Image.radial_gradient('L').resize(size).point(lambda i:int(90*max(0,1-i/175)**3))
-
-def keyed(img,p):
-    if not p.get('key'): return img
-    ref=Image.new('RGB',img.size,p['key'])
-    channels=ImageChops.difference(img.convert('RGB'),ref).split()
-    dist=ImageChops.lighter(ImageChops.lighter(*channels[:2]),channels[2])
-    keep=dist.point(lambda v: 255 if v>p.get('threshold',26) else 0)
-    out=img.copy()
-    out.putalpha(ImageChops.multiply(img.getchannel('A'),keep))
-    return out
 
 ACTIONS=['splash','settings','apps','follow','usb','skin','sound','volume']
 def sculpt(img,p,tilt):
@@ -275,10 +265,7 @@ class Parts:
             if clip: img=clip.frame(age if key in ('impact','lift') else t)
             if img is not None:
                 img=keyed(img,p)
-                if p.get('tint'):
-                    shade=ImageOps.colorize(img.convert('L'),'#081024',p['tint']).convert('RGBA')
-                    shade.putalpha(img.getchannel('A'))
-                    img=Image.blend(img,shade,.78)
+                if p.get('tint') and not obj.tints_itself:img=tint(img,p['tint'])
             if id=='LCD':
                 lcd=self.screen(rows,usb.upper(),t)
                 if clip: lcd=Image.blend(lcd,Image.alpha_composite(lcd,img.resize(lcd.size)),.32)
@@ -288,7 +275,7 @@ class Parts:
             if img is None: continue
             if img.size!=(w,h):img=img.resize((w,h),Image.Resampling.BILINEAR)
             tex=self.clips.get((id,'texture'))
-            img=obj.surface(img,tex.frame(t) if tex else None)
+            img=obj.surface(img,keyed(tex.frame(t),p,'tkey','tthreshold') if tex else None)
             self.placements[id]=(x,y,w,h)
             if p['radius']:
                 mask=Image.new('L',(w,h))

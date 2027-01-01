@@ -16,6 +16,7 @@ class Studio:
         self.tab='Parts'
         self.state='idle'
         self.event='select'
+        self.key_target='art'
         self.entry='splash'
         self.chip='esp32'
         self.offset=''
@@ -69,7 +70,10 @@ class Studio:
         def pick(types):return choose(self.win,types)
         def cycle(v,ls):return ls[(ls.index(v)+1)%len(ls)] if v in ls else ls[0]
         if k.startswith('tab'): self.tab=k[3:];return
+        kk='tkey' if self.key_target=='texture' else 'key'
+        if k=='target':self.key_target='art' if self.key_target=='texture' else 'texture';return
         if k in ('prev','next'):
+            self.key_target='art'
             self.m.index=(self.m.index+(1 if k=='next' else -1))%len(self.parts.items)
             self.state='idle'
             return
@@ -149,16 +153,19 @@ class Studio:
             p['images'].pop(self.state,None)
             return self.commit(True)
         elif k=='toggle':
-            if p.get('key'):p['last_key']=p['key'];p['key']=None
-            else:p['key']=p.get('last_key','#00ff00')
+            if p.get(kk):p['last_'+kk]=p[kk];p[kk]=None
+            else:p[kk]=p.get('last_'+kk,'#00ff00')
         elif k=='untint':p.pop('tint',None)
+        elif k=='ink':
+            col=pickcolour(self.win,p.get('ink','#66ffb3'),'Bar colour')
+            if col:p['ink']=col
         elif k=='tint':
             col=pickcolour(self.win,p.get('tint',cfg['accent']),'Part tint')
             if col:p['tint']=col
         elif k in ('colour','accent'):
-            col=pickcolour(self.win,(p.get('key') or '#00ff00') if k=='colour' else cfg['accent'],'Remove colour' if k=='colour' else 'Accent colour')
+            col=pickcolour(self.win,(p.get(kk) or '#00ff00') if k=='colour' else cfg['accent'],'Remove colour' if k=='colour' else 'Accent colour')
             if not col:return
-            if k=='colour':p['key']=col
+            if k=='colour':p[kk]=col
             else:cfg['accent']=col;self.parts.color=col;return self.commit(True)
         elif k.startswith('entry'):self.entry=k[5:]
         elif k in ('up','down','show'):

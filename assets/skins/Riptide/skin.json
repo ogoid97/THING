@@ -186,5 +186,5 @@
   "sounds": {},
   "freeform": true,
   "follow": false,
-  "lcd_hidden": true
+  "lcd_hidden": false
 }

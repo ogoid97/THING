@@ -1,7 +1,13 @@
 import threading
 import numpy as np
-import soundcard as sc
 from music import Spectrum
+
+def find_loopback(sc,speaker):
+    """Windows exposes the speaker id itself. PulseAudio and PipeWire name the source '<sink>.monitor'."""
+    for name in (str(speaker.id),str(speaker.id)+'.monitor'):
+        try:return sc.get_microphone(id=name,include_loopback=True)
+        except Exception:pass
+    return next((m for m in sc.all_microphones(include_loopback=True) if m.isloopback),None)
 
 class SystemAudio:
     def __init__(self):
@@ -26,9 +32,11 @@ class SystemAudio:
 
     def _capture(self):
         try:
+            # Importing soundcard connects to the audio server, so failures must stay inside this thread.
+            import soundcard as sc
             speaker=sc.default_speaker()
             if speaker is None:raise RuntimeError('No default speaker found')
-            loopback=sc.get_microphone(id=str(speaker.id),include_loopback=True)
+            loopback=find_loopback(sc,speaker)
             if loopback is None:raise RuntimeError('No system audio loopback available')
             self.available=True
             with loopback.recorder(samplerate=48000,blocksize=2048) as recorder:

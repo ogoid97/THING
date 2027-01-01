@@ -10,7 +10,7 @@ class DisplayTests(unittest.TestCase):
             digests.add(hashlib.sha256(f.read_bytes()).digest())
             m=Master(path.parent)
             parts=m.parts
-            if 'LCD' not in parts.base:parts.toggle_display()
+            if not parts.visible():parts.toggle_display()
             self.assertTrue(parts.visible())
             lcd=next(p for p in parts.items if p['id']=='LCD')
             x,y,w,h=lcd['box']

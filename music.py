@@ -1,4 +1,4 @@
-"""One local file drives both playback and analysis. No capture device."""
+"""Analyse the loaded local file. System loopback lives in audio_motion.py."""
 import wave
 from pathlib import Path
 import numpy as np

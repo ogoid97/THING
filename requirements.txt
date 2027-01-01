@@ -5,3 +5,4 @@ pygame-ce>=2.5.3,<3
 esptool>=5.1,<6
 numpy>=1.26,<3
 soundfile>=0.13,<1
+soundcard>=0.4.4,<1

@@ -26,25 +26,8 @@ Click a filename to inspect a source animation. Resolutions are the original GIF
 |[effects / Impasto](library/effects/Impasto.gif)|1024 × 768|18|1260 ms|
 |[effects / Phase 01](library/effects/Phase%2001.gif)|1024 × 768|18|1260 ms|
 |[speaker / Bass](library/speaker/Bass.gif)|600 × 600|16|1440 ms|
-|[textures / Bloom-Lava](library/textures/Bloom-Lava.gif)|768 × 768|12|1080 ms|
-|[textures / Bloom-Mint](library/textures/Bloom-Mint.gif)|768 × 768|12|1080 ms|
-|[textures / Bloom-Opal](library/textures/Bloom-Opal.gif)|768 × 768|12|1080 ms|
-|[textures / Bloom-Steel](library/textures/Bloom-Steel.gif)|768 × 768|12|1080 ms|
-|[textures / Chrome-Lava](library/textures/Chrome-Lava.gif)|768 × 768|12|1080 ms|
-|[textures / Chrome-Mint](library/textures/Chrome-Mint.gif)|768 × 768|12|1080 ms|
-|[textures / Chrome-Opal](library/textures/Chrome-Opal.gif)|768 × 768|12|1080 ms|
-|[textures / Chrome-Steel](library/textures/Chrome-Steel.gif)|768 × 768|12|1080 ms|
-|[textures / Orbit-Lava](library/textures/Orbit-Lava.gif)|768 × 768|12|1080 ms|
-|[textures / Orbit-Mint](library/textures/Orbit-Mint.gif)|768 × 768|12|1080 ms|
-|[textures / Orbit-Opal](library/textures/Orbit-Opal.gif)|768 × 768|12|1080 ms|
-|[textures / Orbit-Steel](library/textures/Orbit-Steel.gif)|768 × 768|12|1080 ms|
-|[textures / Silk-Lava](library/textures/Silk-Lava.gif)|768 × 768|12|1080 ms|
-|[textures / Silk-Mint](library/textures/Silk-Mint.gif)|768 × 768|12|1080 ms|
-|[textures / Silk-Opal](library/textures/Silk-Opal.gif)|768 × 768|12|1080 ms|
-|[textures / Silk-Steel](library/textures/Silk-Steel.gif)|768 × 768|12|1080 ms|
-|[textures / Tide-Lava](library/textures/Tide-Lava.gif)|768 × 768|12|1080 ms|
-|[textures / Tide-Mint](library/textures/Tide-Mint.gif)|768 × 768|12|1080 ms|
-|[textures / Tide-Opal](library/textures/Tide-Opal.gif)|768 × 768|12|1080 ms|
-|[textures / Tide-Steel](library/textures/Tide-Steel.gif)|768 × 768|12|1080 ms|
+|[textures / Gelato](library/textures/Gelato.gif)|1024 × 768|18|1260 ms|
+|[textures / Impasto](library/textures/Impasto.gif)|1024 × 768|18|1260 ms|
+|[textures / Phase 01](library/textures/Phase%2001.gif)|1024 × 768|18|1260 ms|
 |[usb / Signal](library/usb/Signal.gif)|768 × 240|16|1440 ms|
 |[visualizer / Pulse](library/visualizer/Pulse.gif)|800 × 410|16|1440 ms|

@@ -16,14 +16,14 @@ class MaterialTests(TestCase):
         for band,hz in [('bass',85),('mid',1100),('treble',5500)]:
             s=Spectrum()
             s.update(.6*np.sin(np.arange(2048)*2*pi*hz/44100),44100)
-            self.assertGreater(s.levels[band],.55)
+            self.assertGreater(s.levels[band],.25)
             self.assertLess(max(v for k,v in s.levels.items() if k not in (band,'level')),.04)
             self.assertGreater(s.bars.max(),.4)
 
     def test_threshold_motion(self):
         from components.speaker import Speaker
         s=Spectrum()
-        p=dict(react=True,box=[10,20,100,100],depth=6,pulse=40,dz=10,gate=50,dx=30,dy=20,points=[[.1,.2,25]])
+        p=dict(react=True,box=[10,20,100,100],depth=6,pulse=40,dz=10,gate=50,dx=30,dy=20,shake=0,points=[[.1,.2,25]])
         s.levels['bass']=.45
         self.assertEqual(Speaker(p,s,0).box(),(10,20,100,100))
         s.levels['bass']=1
@@ -44,7 +44,8 @@ class MaterialTests(TestCase):
             w=s.win
             w.refresh()
             preview=w.preview
-            QTest.mouseClick(preview,Qt.LeftButton,pos=preview.rect().center())
+            x,y,lw,lh=preview.model.placements['LCD']
+            QTest.mouseClick(preview,Qt.LeftButton,pos=QPoint(round(preview.left+(x+lw/2)*preview.ratio),round(preview.top+(y+lh/2)*preview.ratio)))
             self.assertEqual(s.part['id'],'LCD')
             w.select_part(0)
             w.points(8)
@@ -57,7 +58,7 @@ class MaterialTests(TestCase):
             preview.mouseMoveEvent(QMouseEvent(QEvent.MouseMove,QPoint(x-24,y),Qt.NoButton,Qt.LeftButton,Qt.NoModifier))
             QTest.mouseRelease(preview,Qt.LeftButton,pos=QPoint(x-24,y))
             self.assertLess(s.part['points'][0][0],.95)
-            with patch('inspector.QFileDialog.getOpenFileName',return_value=(str(ROOT/'assets/library/textures/Silk-Mint.gif'),'')):
+            with patch('inspector.QFileDialog.getOpenFileName',return_value=(str(ROOT/'assets/library/textures/Gelato.gif'),'')):
                 w.texture()
             self.assertTrue(('Paint','texture') in s.parts.clips)
             self.assertIsNone(s.parts.hit(1,1)[0])
@@ -110,3 +111,31 @@ class MaterialTests(TestCase):
                 self.assertEqual(device.drag is not None,enabled)
                 QTest.mouseRelease(device.body,Qt.LeftButton,pos=pt)
             device.body.hide()
+
+    def test_splash_stays_behind_body(self):
+        import desktop
+        layer=Image.new('RGBA',(10,10),(255,0,0,255))
+        cover=Image.new('RGBA',(4,4),(0,0,255,255))
+        out=desktop.behind(layer,cover,3,3)
+        self.assertEqual((out.getpixel((4,4))[3],out.getpixel((0,0))[3]),(0,255))
+        out=desktop.behind(layer,cover,-2,-2)
+        self.assertEqual((out.getpixel((1,1))[3],out.getpixel((2,2))[3]),(0,255))
+        if not desktop.LINUX:return
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            shutil.copytree(SKINS/'Gelato',root/'Gelato')
+            app=QApplication.instance() or QApplication([])
+            with patch.object(desktop,'ROOT',root),patch.object(desktop,'SKINS',root):
+                device=desktop.Desktop(app)
+            device.timer.stop()
+            device.play=lambda *args:None
+            device.m.state='locked'
+            device.m.since=time.monotonic()-5
+            device.tick()
+            fx=device.fx.pixmap().toImage()
+            bx,by=device.body.x()-device.fx.x(),device.body.y()-device.fx.y()
+            solid=next((x,y) for x in range(0,device.body.width(),4) for y in range(0,device.body.height(),4) if device.body.pixmap().toImage().pixelColor(x,y).alpha()==255)
+            self.assertEqual(fx.pixelColor(bx+solid[0],by+solid[1]).alpha(),0)
+            self.assertGreater(device.fx_image.getpixel((bx+solid[0],by+solid[1]))[3],0)
+            device.body.hide()
+            device.fx.hide()

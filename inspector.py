@@ -414,8 +414,8 @@ class StudioWindow(QWidget):
         self.choice('Band','band',['bass','mid','treble','level'])
         self.slider('Threshold %','gate',0,99,12)
         self.slider('Scale gain %','pulse',0,80,15)
+        self.slider('Shake','shake',0,50,12)
         for k,title in [('dx','X travel'),('dy','Y travel'),('dz','Z travel')]:
-            self.slider('Shake','shake',0,50,12)
             self.slider(title,k,-85,85)
         self.heading('Outline points')
         self.note('Drag a handle in the preview. A positive point gain expands that vertex from the centre on a beat.')
@@ -465,12 +465,12 @@ class StudioWindow(QWidget):
     def build_audio(self):
         s=self.s
         self.heading('File playback')
-        self.note('Play a local MP3 or WAV. No microphone or system capture is used.')
+        self.note('Play a local MP3 or WAV. The meters also follow system output when loopback is available. No microphone is used.')
         self.button('Load MP3 or WAV',self.load_track)
         self.button('Play / pause',lambda:s.host.action('playmusic'))
         self.button('Stop',s.host.player.stop)
         self.slider('Volume %','volume',0,100,55,s.cfg)
-        self.note('Only the loaded track drives the spectrum. Set the response and threshold for each part in Parts.')
+        self.note('System output drives the spectrum when available, otherwise the loaded track. Set the response and threshold for each part in Parts.')
         self.heading('Event sounds')
         def select(event):
             s.event=event

@@ -7,6 +7,14 @@ from hardware import Hardware
 import firmware
 from music import Player
 from audio_motion import SystemAudio
+LINUX=sys.platform.startswith('linux')
+def behind(layer,cover,x,y):
+    """Make layer transparent where cover is drawn. The cover sits at (x, y) in layer pixels."""
+    keep=Image.new('L',layer.size,255)
+    keep.paste(ImageChops.invert(cover.getchannel('A')),(x,y))
+    layer=layer.copy()
+    layer.putalpha(ImageChops.multiply(layer.getchannel('A'),keep))
+    return layer
 class Surface(QLabel):
     def __init__(self,host,fx=False):
         flags=Qt.FramelessWindowHint|Qt.Tool|Qt.WindowDoesNotAcceptFocus
@@ -64,6 +72,7 @@ class Desktop:
         self.player=Player()
         self.system_audio=SystemAudio()
         self.system_audio.start()
+        app.aboutToQuit.connect(self.system_audio.stop)
         self.studio=Studio(self)
         self.hw=Hardware()
         self.job=firmware.Job()
@@ -71,7 +80,7 @@ class Desktop:
         self.cache={}
         self.fx=Surface(self,True);self.body=Surface(self)
         self.drag=None;self.freeze=time.monotonic()+1
-        self.zoom=1;self.last_fx=0;self.tilt=(0,0)
+        self.zoom=1;self.last_fx=0;self.tilt=(0,0);self.fx_image=None;self.fx_dirty=False
         self.prev=QCursor.pos()
         area=QApplication.primaryScreen().availableGeometry()
         self.cx=area.center().x();self.cy=area.center().y()
@@ -202,15 +211,24 @@ class Desktop:
         def scale(img,f):
             return img if f==1 else img.resize((round(img.width*f),round(img.height*f)),Image.Resampling.BILINEAR)
         im=scale(im,self.zoom)
+        body_x,body_y=round(self.cx-im.width/2),round(self.cy-im.height/2+off*sc)
         active=m.state in ('impact','locked','lift')
-        if active and t-self.last_fx>.04:
-            fx=scale(m.effects(t,(470+dx,350+dy)),sc)
-            was=self.fx.isVisible()
-            self.fx.present(fx,self.cx-fx.width/2,self.cy-fx.height/2)
-            if not was:self.fx.stackUnder(self.body);self.body.raise_()
-            self.last_fx=t
-        elif not active:self.fx.hide()
-        self.body.present(im,self.cx-im.width/2,self.cy-im.height/2+off*sc)
+        if active:
+            if t-self.last_fx>.04 or self.fx_image is None:
+                self.fx_image=scale(m.effects(t,(470+dx,350+dy)),sc)
+                self.last_fx=t
+                self.fx_dirty=True
+            # Window managers on Linux may ignore stackUnder, so cut the body out of the effect instead.
+            if self.fx_dirty or LINUX:
+                fx=behind(self.fx_image,im,body_x-round(self.cx-self.fx_image.width/2),body_y-round(self.cy-self.fx_image.height/2)) if LINUX else self.fx_image
+                was=self.fx.isVisible()
+                self.fx.present(fx,self.cx-fx.width/2,self.cy-fx.height/2)
+                if not was:self.fx.stackUnder(self.body);self.body.raise_()
+                self.fx_dirty=False
+        else:
+            self.fx_image=None
+            self.fx.hide()
+        self.body.present(im,body_x,body_y)
         if not self.body.isVisible() and not self.studio.win:self.studio.open('Key')
 def main():
     app=QApplication(sys.argv)

@@ -8,7 +8,7 @@ some textures are online google search models...
 
 ## Run from the desktop
 
-Extract the entire archive into a permanent writable folder. Use Python 3.12 or 3.13 with pip and venv. First run installs PyQt5, Pillow, NumPy, SoundFile, pygame-ce, pyserial and esptool in the local .venv. Internet is required for dependency installation.
+Extract the entire archive into a permanent writable folder. Use Python 3.12 or 3.13 with pip and venv. First run installs PyQt5, Pillow, NumPy, SoundFile, SoundCard, pygame-ce, pyserial and esptool in the local .venv. Internet is required for dependency installation.
 
 * Windows 11 — double-click THING.cmd. It creates a THING Studio desktop shortcut via PowerShell.
 * Linux — open a terminal in the folder and run `bash THING.sh`. This creates a desktop shortcut and an Applications menu entry. Some file managers ask you to allow launching the shortcut. Use a graphical session with X11 and compositing or with XWayland and DISPLAY available. Native Wayland without XWayland cannot provide the requested positioning reliably. Linux needs the Qt xcb runtime libraries and Python venv.
@@ -36,7 +36,7 @@ The desktop object uses transparent frameless Qt windows. The system wallpaper s
 
 ## React to music
 
-Open Audio → Load MP3 or WAV. The player analyses this local file at the playback position. No microphone, system audio or streaming service is accessed. No music is included. Volume applies to the track and event sounds. Pause and Stop clear the meters. The loaded song is session-only. The short event sounds remain separate.
+Open Audio → Load MP3 or WAV. The player analyses this local file at the playback position. While your speakers are playing, the parts also follow the system output through SoundCard loopback (PulseAudio or PipeWire on Linux). That loopback takes priority when it is available. No microphone is used and no audio is recorded or stored. No music is included. Volume applies to the track and event sounds. Pause and Stop clear the meters. The loaded song is session-only. The short event sounds remain separate.
 
 In Parts enable Respond to local playback. Start with Bass, threshold 10%, scale gain 15%, Z travel 15. Set X and Y travel to zero first. Drive is zero below threshold and rises linearly above it. For a pumping vertex, try an octagon and set a single point to +25%. Negative point gains move inward. The object stays inside its allocated rectangle. Z changes layer order and affects parallax as the pointer moves. Spectrum and scope components draw the analysed signal even when the optional motion checkbox is off.
 
@@ -59,4 +59,4 @@ To preview the USB animation without flashing, select a detected port in Apps, t
 
 The Windows simulation GIF uses synthetic meter levels to illustrate motion without sound. Automated checks run with an offscreen Qt platform and simulated device calls. Test native desktop placement, click-through and audio on your installation. No board has been written here.
 
-See assets/CATALOG.md for GIF dimensions, frame counts and loop lengths. See DEVELOPING.md for the code tour. To uninstall, save your custom skins and binaries first, then remove the extracted directory and desktop/menu shortcuts.
+See assets/library/CATALOG.md for GIF dimensions, frame counts and loop lengths. See DEVELOPING.md for the code tour. To uninstall, save your custom skins and binaries first, then remove the extracted directory and desktop/menu shortcuts.
